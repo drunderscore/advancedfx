@@ -141,11 +141,17 @@ void CClientToolsTf2::OnPostToolMessageTf2(SOURCESDK::TF2::HTOOLHANDLE hEntity, 
 				|| className && 0 == strcmp(className, "class C_ViewmodelAttachmentModel")
 				;
 
+			bool isPasstimeBall =
+				false
+				|| className && 0 == strcmp(className, "passtime_ball")
+				|| className && 0 == strcmp(className, "class CPasstimeBall")
+
 			if (false
 				|| RecordPlayers_get() && isPlayer
 				|| RecordWeapons_get() && isWeapon
 				|| RecordProjectiles_get() && isProjectile
 				|| RecordViewModels_get() && isViewModel
+				|| isPasstimeBall
 				)
 			{
 				SOURCESDK::TF2::BaseEntityRecordingState_t * pBaseEntityRs = (SOURCESDK::TF2::BaseEntityRecordingState_t *)(msg->GetPtr("baseentity"));
